@@ -1,0 +1,111 @@
+@import url("https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Mona Sans", sans-serif;
+  --color-primary: #b7105b;
+  --color-gradient: linear-gradient(90deg, rgba(183, 16, 91, 1) 0%, rgba(200, 98, 21, 1) 100%);
+  --container-width: 1440px;
+  --animate-zoom-in: zoomIn 0.45s linear 1s forwards;
+  @keyframes zoomIn {
+    0% {
+      opacity: 1;
+      transform: scale(0) rotate(-360deg);
+    }
+    100% {
+      transform: scale(1) rotate(0deg);
+      opacity: 1;
+    }
+  }
+}
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: #d1c5c9;
+    text-wrap: pretty;
+  }
+  html {
+    scroll-behavior: smooth !important;
+    scrollbar-width: thin;
+    scrollbar-color: #999 transparent;
+  }
+
+  html::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background: #353535;
+    border-radius: 20px;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+@layer utilities {
+  .global-container {
+    max-width: var(--container-width);
+    @apply mx-auto w-[90%];
+  }
+}
+@layer components {
+  .menu a {
+    @apply relative pb-1 leading-[1];
+  }
+  .menu a:hover {
+    @apply text-white;
+  }
+  .menu a::after {
+    content: "";
+    @apply absolute w-0 h-[1px] bg-white right-0 bottom-0 transition-all duration-300;
+  }
+  .menu a:hover::after {
+    @apply w-full left-0;
+  }
+  .primary-btn {
+    @apply px-6 sm:px-10 py-4 line-clamp-none rounded-xl bg-[image:var(--color-gradient)];
+    @apply inline-flex items-center justify-center gap-2 max-[384px]:grow;
+    @apply relative z-[1] overflow-hidden;
+    text-box-trim: trim-both;
+  }
+  .gradient-border-btn {
+    background: transparent;
+    isolation: isolate;
+  }
+
+  .gradient-border-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #b7105b, #c86215);
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    pointer-events: none;
+    z-index: -1;
+  }
+  .page-wrapper {
+    transform: translateX(0);
+    border-radius: 0;
+  }
+}
+
+@layer utilities {
+  .text-trim {
+    text-box-trim: trim-both;
+  }
+  .hide-scrollbar {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari */
+  }
+}
