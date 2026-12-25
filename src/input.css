@@ -94,6 +94,20 @@
     transform: translateX(0);
     border-radius: 0;
   }
+  .toggle::after,
+  .toggle::before {
+    content: "";
+    @apply absolute w-full h-[1px] bg-white right-0 top-0 transition-all duration-500;
+  }
+  .toggle::before {
+    @apply bottom-[-1px] top-auto;
+  }
+  body.active .toggle::before {
+    @apply -rotate-45 bottom-1 bg-black;
+  }
+  body.active .toggle::after {
+    @apply rotate-45 top-[3px] bg-black;
+  }
 }
 
 @layer utilities {

@@ -7,13 +7,13 @@
     <link rel="shortcut icon" href="./uploads/fav-icon.png" type="image/x-icon" />
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
     <link rel="stylesheet" href="./dist/style.css" />
+    <link rel="preload" as="image" href="../uploads/img-background-bg.jpg" fetchpriority="high" />
   </head>
-  <!-- bg-[url(../uploads/img-background-bg.jpg)] -->
   <body
     id="body"
-    class="bg-repeat-y [&.active]:p-5 [&.active]:h-[100vh] [&.active_.page-wrapper]:rounded-3xl [&.active_.page-wrapper]:translate-x-[-230px] lg:[&.active_.page-wrapper]:translate-x-[-416px] [&.active_#toggle]:text-black [&.active_header]:backdrop-blur-none [&.active_header_.menu,_&.active_header_.logo]:invisible">
+    class="group overflow-x-hidden bg-white [&.active]:p-5 [&.active]:h-[100dvh] [&.active_.page-wrapper]:rounded-3xl [&.active_.page-wrapper]:translate-x-[-230px] md:[&.active_.page-wrapper]:translate-x-[-320px] lg:[&.active_.page-wrapper]:translate-x-[-416px] [&.active_#toggle]:text-black [&.active_header]:backdrop-blur-none [&.active_header_.menu,_&.active_header_.logo]:invisible">
     <header class="py-3.5 w-full z-20 fixed top-0 left-0 backdrop-blur-2xl bg-gradient[linear-gradient(0deg,rgba(255,_255,_255,_0)_0%,_rgba(255, _255,_255,_0.3)_56%)]">
-      <nav class="global-container flex items-center justify-between">
+      <nav class="global-container max-w-none! flex items-center justify-between">
         <div class="w-[10%] logo"><img class="block max-w-max h-[48px] md:h-[54px] object-contain" src="./uploads/logo.svg" alt="" /></div>
         <ul class="menu hidden md:flex flex-row gap-8 justify-center items-center grow text-[15px]">
           <a href="#">About</a>
@@ -21,17 +21,28 @@
           <a href="#">Actors</a>
           <a href="#">Contact</a>
         </ul>
-        <div class="w-[10%] flex justify-end text-2xl z-[3]"><i id="toggle" class="ri-menu-3-fill cursor-pointer"></i></div>
+        <!-- <i id="toggle" class="ri-menu-3-fill cursor-pointer"></i> -->
+        <div class="w-[10%] flex justify-end z-[3]">
+          <div id="toggle" class="flex justify-end items-center gap-3 uppercase select-none cursor-pointer">
+            <h5
+              class="group-[.active]:text-black group-[.active]:[&_span]:-translate-y-7.5 lg:group-[.active]:[&_span]:-translate-y-7 [&_span]:transition-all [&_span]:duration-500 h-6 flex flex-col gap-1 text-right text-sm leading-[1.8] sm:text-[16px] overflow-hidden">
+              <span>Menu</span>
+              <span>Close</span>
+            </h5>
+            <span class="toggle w-6 sm:w-8 py-1 relative"></span>
+          </div>
+        </div>
       </nav>
     </header>
-    <div class="text-black mega-menu transition-all duration-500 w-[240px] lg:w-[420px] h-[100%] z-[0] fixed right-0 top-0 p-5 lg:p-9 pt-[110px] flex flex-col gap-5 justify-start items-start">
-      <ul class="menu flex flex-col gap-4 justify-center items-start text-[26px] md:text-[32px] font-bold [&:hover_a]:text-black [&:hover_a::after]:bg-black">
+    <div
+      class="text-black origin-top mega-menu transition-all duration-500 w-[240px] md:w-[320px] lg:w-[420px] h-[100%] z-[0] fixed right-0 top-0 p-5 pt-[85px] md:pt-[70px] lg:p-9 lg:pt-[90px] flex flex-col gap-5 justify-start items-start">
+      <ul class="menu flex flex-col gap-3 md:gap-4 justify-center items-start text-[20px] md:text-[26px] lg:text-[32px] font-bold [&:hover_a]:text-black [&:hover_a::after]:bg-black">
         <a href="#">About</a>
         <a href="#">Watch now</a>
         <a href="#">Actors</a>
         <a href="#">Contact</a>
       </ul>
-      <div class="flex flex-col md:flex-col items-start justify-start gap-y-5 gap-x-7 mt-5">
+      <div class="flex flex-col text-sm md:text[16px] md:flex-col items-start justify-start gap-y-5 gap-x-7 my-5">
         <h4 class="flex flex-col gap-1">
           <span class="font-bold text-primary">Email Us</span>
           info@squidgame.com
@@ -41,10 +52,18 @@
           Let's talk about your project
         </h4>
       </div>
+      <div class="flex flex-col gap-2 items-start justify-start mt-auto mb-2.5">
+        <h5 class="text-sm text-slate-700 tracking-wide">Follow us on</h5>
+        <div class="flex gap-2 items-center justify-start text-2xl">
+          <i class="ri-instagram-fill"></i>
+          <i class="ri-github-fill"></i>
+          <i class="ri-dribbble-fill"></i>
+        </div>
+      </div>
     </div>
     <section
-      class="page-wrapper z[1] transition-all duration-700 bg-[url(../uploads/img-background-bg.jpg)] bg-repeat-y w-full min-h-0 py-7 md:py-14 lg:py-20 lg:pt-32 h-[100%] relative overflow-y-auto overflow-x-clip hide-scrollbar">
-      <div class="absolute right-[clamp(-96px,-13vw,-60px)] -top-10 font-extrabold opacity-5 text-[clamp(100px,20vw,180px)] uppercase" style="writing-mode: sideways-lr">Squid</div>
+      class="page-wrapper z[1] transition-all duration-700 bg-[url(../uploads/img-background-bg.jpg)] bg-repeat-y w-full min-h-0 py-7 pt-24 md:py-14 md:pt-28 lg:py-20 lg:pt-32 h-[100%] relative overflow-y-auto overflow-x-clip hide-scrollbar">
+      <div class="absolute right-[clamp(-96px,-13vw,-60px)] top-0 -z-0 font-extrabold opacity-5 text-[clamp(100px,20vw,180px)] uppercase" style="writing-mode: sideways-lr">Squid</div>
       <div class="global-container grid gap-y-7 grid-cols-1 md:grid-cols-[1fr_1.3fr] md:flex lg:grid lg:grid-cols-2 md:gap-12 lg:gap-16">
         <div class="w-full md:min-w-0 flex flex-col justify-start gap-6">
           <div
