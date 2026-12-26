@@ -1,6 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap");
 @import "tailwindcss";
-
+@custom-variant menu-open (&:where(body.active *));
 @theme {
   --font-sans: "Mona Sans", sans-serif;
   --color-primary: #b7105b;
