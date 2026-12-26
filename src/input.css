@@ -27,7 +27,7 @@
   html {
     scroll-behavior: smooth !important;
     scrollbar-width: thin;
-    scrollbar-color: #999 transparent;
+    scrollbar-color: #f5f5f5 transparent;
   }
 
   html::-webkit-scrollbar {
@@ -35,7 +35,7 @@
   }
 
   html::-webkit-scrollbar-thumb {
-    background: #353535;
+    background: transparent;
     border-radius: 20px;
   }
 
